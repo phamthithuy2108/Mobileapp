@@ -34,7 +34,20 @@
                 "Yes",
                 "No"))
             {
-                // TODO: dial the phone
+                try
+                {
+                    if (PhoneDialer.Default.IsSupported && !string.IsNullOrWhiteSpace(translatedNumber))
+                        PhoneDialer.Default.Open(translatedNumber);
+                }
+                catch (ArgumentNullException)
+                {
+                    await this.DisplayAlertAsync("Unable to dial", "Phone number was not valid.", "OK");
+                }
+                catch (Exception)
+                {
+                    // Other error has occurred.
+                    await this.DisplayAlertAsync("Unable to dial", "Phone dialing failed.", "OK");
+                }
             }
         }
     }
